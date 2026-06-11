@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paraco Gas | Marketing Calendar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1B3A6B;
+      --navy-dark: #122848;
+      --accent: #2E6DB4;
+      --accent-light: #E8EEF7;
+      --bg: #F4F7FC;
+      --surface: #FFFFFF;
+      --border: #D6E0F0;
+      --text: #1a1a2e;
+      --text-muted: #5a6a84;
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body: 'Barlow', sans-serif;
+
+      --dept-sales: #2E6DB4;
+      --dept-operations: #1B6B4A;
+      --dept-marketing: #7B2D8B;
+      --dept-hr: #C45C1A;
+      --dept-finance: #8B1A1A;
+      --dept-executive: #1B3A6B;
+      --dept-other: #4A5568;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(27,58,107,0.18);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-logo {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      color: #fff;
+      letter-spacing: 0.04em;
+    }
+
+    .header-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      color: #fff;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .header-subtitle {
+      font-family: var(--font-body);
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.04em;
+      margin-top: 1px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .last-updated {
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+      font-family: var(--font-body);
+    }
+
+    .btn-refresh {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      padding: 6px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-refresh:hover { background: rgba(255,255,255,0.2); }
+
+    /* ── CONTROLS BAR ── */
+    .controls {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 2rem;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-month {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-nav {
+      background: none;
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .btn-nav:hover { background: var(--accent-light); border-color: var(--accent); }
+
+    .month-label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      min-width: 180px;
+      text-align: center;
+    }
+
+    .btn-today {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      padding: 6px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .btn-today:hover { background: var(--accent-light); }
+
+    .divider { width: 1px; height: 28px; background: var(--border); margin: 0 4px; }
+
+    .view-toggle {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .btn-view {
+      background: none;
+      border: none;
+      padding: 6px 16px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .btn-view.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .filter-label {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border: 1.5px solid transparent;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: opacity 0.12s, transform 0.1s;
+      color: #fff;
+      opacity: 0.45;
+    }
+
+    .pill.active { opacity: 1; }
+    .pill:hover { opacity: 0.85; }
+
+    .pill[data-dept="All"] { background: var(--navy); }
+    .pill[data-dept="Sales"] { background: var(--dept-sales); }
+    .pill[data-dept="Operations"] { background: var(--dept-operations); }
+    .pill[data-dept="Marketing"] { background: var(--dept-marketing); }
+    .pill[data-dept="HR"] { background: var(--dept-hr); }
+    .pill[data-dept="Finance"] { background: var(--dept-finance); }
+    .pill[data-dept="Executive"] { background: var(--dept-executive); }
+    .pill[data-dept="Other"] { background: var(--dept-other); }
+
+    /* ── MAIN ── */
+    main { padding: 1.5rem 2rem 3rem; max-width: 1400px; margin: 0 auto; }
+
+    /* ── CALENDAR GRID ── */
+    .calendar-grid { display: none; }
+    .calendar-grid.visible { display: block; }
+
+    .day-headers {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      margin-bottom: 2px;
+    }
+
+    .day-header {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .grid-cells {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+    }
+
+    .day-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      min-height: 110px;
+      padding: 6px;
+      position: relative;
+      transition: box-shadow 0.12s;
+    }
+
+    .day-cell:hover { box-shadow: 0 2px 8px rgba(27,58,107,0.08); }
+
+    .day-cell.other-month { background: rgba(244,247,252,0.6); }
+    .day-cell.other-month .day-num { color: #c0cce0; }
+
+    .day-cell.today { border-color: var(--accent); }
+    .day-cell.today .day-num {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .day-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      margin-bottom: 4px;
+      line-height: 1;
+    }
+
+    .event-chip {
+      display: block;
+      border-radius: 4px;
+      padding: 2px 6px 3px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      color: #fff;
+      margin-bottom: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-left: 3px solid rgba(255,255,255,0.4);
+      transition: filter 0.1s;
+    }
+
+    .event-chip:hover { filter: brightness(1.1); }
+
+    .more-events {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 1px 4px;
+      cursor: pointer;
+    }
+
+    /* ── AGENDA VIEW ── */
+    .agenda-view { display: none; }
+    .agenda-view.visible { display: block; }
+
+    .agenda-month-group { margin-bottom: 2rem; }
+
+    .agenda-month-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .agenda-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: grid;
+      grid-template-columns: 5px 90px 1fr auto;
+      align-items: stretch;
+      margin-bottom: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.12s, transform 0.1s;
+    }
+
+    .agenda-item:hover {
+      box-shadow: 0 3px 12px rgba(27,58,107,0.1);
+      transform: translateY(-1px);
+    }
+
+    .agenda-stripe { width: 5px; }
+
+    .agenda-date {
+      padding: 14px 12px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .agenda-date-day {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .agenda-date-label {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .agenda-content {
+      padding: 12px 16px;
+    }
+
+    .agenda-campaign {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .agenda-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .agenda-badge {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+    }
+
+    .dept-badge {
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,20,45,0.55);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 20px 60px rgba(10,20,45,0.25);
+      overflow: hidden;
+      transform: translateY(16px);
+      transition: transform 0.18s;
+    }
+
+    .modal-overlay.open .modal { transform: translateY(0); }
+
+    .modal-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-dept-strip {
+      height: 4px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+    }
+
+    .modal-campaign {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .modal-dept-label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .btn-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 20px 24px;
+    }
+
+    .detail-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+
+    .detail-icon {
+      font-size: 16px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      width: 20px;
+      text-align: center;
+    }
+
+    .detail-label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1px;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .modal-footer {
+      padding: 14px 24px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.4; }
+
+    .empty-state-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .empty-state p { font-size: 14px; max-width: 360px; margin: 0 auto; }
+
+    /* ── STATUS BAR ── */
+    .status-bar {
+      background: var(--accent-light);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin-bottom: 1.25rem;
+      font-size: 13px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2E9E5B;
+      flex-shrink: 0;
+    }
+
+    .status-dot.loading { background: #E8A020; animation: pulse 1s infinite; }
+    .status-dot.error { background: #CC3333; }
+
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    /* ── LEGEND ── */
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      align-items: center;
+    }
+
+    .legend-label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      header { padding: 0 1rem; }
+      main { padding: 1rem 1rem 3rem; }
+      .controls { padding: 10px 1rem; gap: 10px; }
+      .filter-label { display: none; }
+      .day-cell { min-height: 70px; }
+      .agenda-item { grid-template-columns: 5px 70px 1fr; }
+      .agenda-badge { display: none; }
+      .header-subtitle { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-brand">
+    <div class="header-logo">PG</div>
+    <div>
+      <div class="header-title">Marketing Calendar</div>
+      <div class="header-subtitle">Paraco Gas &mdash; Campaign Planning</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="last-updated" id="lastUpdated">Syncing&hellip;</span>
+    <button class="btn-refresh" onclick="loadData()">&#8635; Refresh</button>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="nav-month">
+    <button class="btn-nav" onclick="changeMonth(-1)">&#8249;</button>
+    <div class="month-label" id="monthLabel"></div>
+    <button class="btn-nav" onclick="changeMonth(1)">&#8250;</button>
+  </div>
+  <button class="btn-today" onclick="goToToday()">Today</button>
+  <div class="divider"></div>
+  <div class="view-toggle">
+    <button class="btn-view active" id="btnGrid" onclick="setView('grid')">Monthly</button>
+    <button class="btn-view" id="btnAgenda" onclick="setView('agenda')">Agenda</button>
+  </div>
+  <div class="divider"></div>
+  <span class="filter-label">Department:</span>
+  <div class="filter-pills" id="filterPills"></div>
+</div>
+
+<main>
+  <div class="status-bar" id="statusBar">
+    <div class="status-dot loading" id="statusDot"></div>
+    <span id="statusText">Loading calendar data&hellip;</span>
+  </div>
+
+  <div class="legend" id="legend"></div>
+
+  <!-- Monthly Grid -->
+  <div class="calendar-grid visible" id="calendarGrid">
+    <div class="day-headers">
+      <div class="day-header">Sun</div>
+      <div class="day-header">Mon</div>
+      <div class="day-header">Tue</div>
+      <div class="day-header">Wed</div>
+      <div class="day-header">Thu</div>
+      <div class="day-header">Fri</div>
+      <div class="day-header">Sat</div>
+    </div>
+    <div class="grid-cells" id="gridCells"></div>
+  </div>
+
+  <!-- Agenda View -->
+  <div class="agenda-view" id="agendaView"></div>
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-dept-label" id="modalDept"></div>
+        <div class="modal-campaign" id="modalCampaign"></div>
+      </div>
+      <button class="btn-close" onclick="closeModalDirect()">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+  // ── CONFIG ── Replace with your published Google Sheet CSV URL
+  const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSRHEJ_j4j2ZrdepM2aT6RLdlYQkA8MXqSZu2B-H8QVxhm1NaKvvzlueUUzrZs4H-Ldmgi8Mnf2wN1p/pub?gid=0&single=true&output=csv';
+
+  // Department color map
+  const DEPT_COLORS = {
+    'Sales':       '#2E6DB4',
+    'Operations':  '#1B6B4A',
+    'Marketing':   '#7B2D8B',
+    'HR':          '#C45C1A',
+    'Finance':     '#8B1A1A',
+    'Executive':   '#1B3A6B',
+    'Other':       '#4A5568',
+  };
+
+  function deptColor(dept) {
+    if (!dept) return DEPT_COLORS['Other'];
+    const key = Object.keys(DEPT_COLORS).find(k => k.toLowerCase() === dept.toLowerCase());
+    return key ? DEPT_COLORS[key] : DEPT_COLORS['Other'];
+  }
+
+  function normalizeDept(dept) {
+    if (!dept) return 'Other';
+    const key = Object.keys(DEPT_COLORS).find(k => k.toLowerCase() === dept.toLowerCase());
+    return key || 'Other';
+  }
+
+  // State
+  let allEvents = [];
+  let filteredEvents = [];
+  let currentDate = new Date();
+  let activeFilter = 'All';
+  let currentView = 'grid';
+
+  // ── DEMO DATA (shown when no Sheet is configured) ──
+  const DEMO_EVENTS = [
+    { id:1, campaign:'Summer Propane Push', requester:'Chris Agathos', department:'Marketing', start:'2026-06-01', end:'2026-06-14', media:'Social + Email', notes:'' },
+    { id:2, campaign:'Pool Season Readiness', requester:'Jeremy Erlich', department:'Sales', start:'2026-06-03', end:'2026-06-30', media:'Email', notes:'OSR follow-up required' },
+    { id:3, campaign:'Win Back: RI/MA', requester:'Jeremy Erlich', department:'Sales', start:'2026-06-10', end:'2026-06-20', media:'Direct Mail', notes:'' },
+    { id:4, campaign:'Safety Awareness Week', requester:'Marge Milligan', department:'Operations', start:'2026-06-15', end:'2026-06-19', media:'Internal', notes:'' },
+    { id:5, campaign:'Pre-Buy Pricing Launch', requester:'Billy Martin', department:'Marketing', start:'2026-06-22', end:'2026-07-15', media:'Email + Landing Page', notes:'Pricing TBD' },
+    { id:6, campaign:'Q4 Budget Review', requester:'Christina Armentano', department:'Finance', start:'2026-07-01', end:'2026-07-07', media:'None', notes:'' },
+    { id:7, campaign:'Bousquet Rebrand Rollout', requester:'Jeremy Erlich', department:'Executive', start:'2026-07-06', end:'2026-07-31', media:'All Channels', notes:'Phase 2' },
+    { id:8, campaign:'New Hire Orientation', requester:'Marge Milligan', department:'HR', start:'2026-07-13', end:'2026-07-13', media:'None', notes:'' },
+  ];
+
+  async function loadData() {
+    setStatus('loading', 'Refreshing data&hellip;');
+    try {
+      if (!SHEET_CSV_URL || SHEET_CSV_URL === 'YOUR_GOOGLE_SHEET_CSV_URL_HERE') {
+        // Use demo data
+        allEvents = DEMO_EVENTS;
+        setStatus('ok', 'Showing sample data. Connect your Google Sheet to see live campaigns.');
+      } else {
+        const res = await fetch(SHEET_CSV_URL + '&t=' + Date.now());
+        const text = await res.text();
+        allEvents = parseCSV(text);
+        const now = new Date();
+        setStatus('ok', `Connected to Google Sheet. Last synced ${now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}.`);
+        document.getElementById('lastUpdated').textContent = 'Updated ' + now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+      }
+      buildFilterPills();
+      buildLegend();
+      applyFilter();
+    } catch (e) {
+      console.error(e);
+      allEvents = DEMO_EVENTS;
+      setStatus('error', 'Could not reach Google Sheet. Showing sample data.');
+      buildFilterPills();
+      buildLegend();
+      applyFilter();
+    }
+  }
+
+  function parseCSV(text) {
+    const lines = text.trim().split('\n');
+    if (lines.length < 2) return [];
+    // Expected columns: Requester Name, Campaign Name, Start Date, End Date, Media (image/video), Department
+    // Row 0 = headers, skip it
+    const results = [];
+    for (let i = 1; i < lines.length; i++) {
+      const cols = splitCSVRow(lines[i]);
+      if (!cols[1] || !cols[2]) continue;
+      results.push({
+        id: i,
+        requester:  cols[0] || '',
+        campaign:   cols[1] || '',
+        start:      parseDate(cols[2]),
+        end:        parseDate(cols[3] || cols[2]),
+        media:      cols[4] || '',
+        department: normalizeDept(cols[5] || ''),
+      });
+    }
+    return results;
+  }
+
+  function splitCSVRow(row) {
+    const result = [];
+    let current = '';
+    let inQuotes = false;
+    for (let i = 0; i < row.length; i++) {
+      const ch = row[i];
+      if (ch === '"') { inQuotes = !inQuotes; }
+      else if (ch === ',' && !inQuotes) { result.push(current.trim()); current = ''; }
+      else { current += ch; }
+    }
+    result.push(current.trim());
+    return result;
+  }
+
+  function parseDate(str) {
+    if (!str) return '';
+    str = str.trim().replace(/"/g, '');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+    const d = new Date(str);
+    if (isNaN(d)) return str;
+    return d.toISOString().split('T')[0];
+  }
+
+  function setStatus(type, msg) {
+    const dot = document.getElementById('statusDot');
+    const text = document.getElementById('statusText');
+    dot.className = 'status-dot' + (type === 'loading' ? ' loading' : type === 'error' ? ' error' : '');
+    text.innerHTML = msg;
+    const bar = document.getElementById('statusBar');
+    bar.style.display = type === 'ok' && msg.includes('Connected') ? 'none' : 'flex';
+  }
+
+  function buildFilterPills() {
+    const depts = ['All', ...Object.keys(DEPT_COLORS).filter(d =>
+      allEvents.some(e => normalizeDept(e.department) === d)
+    )];
+    const container = document.getElementById('filterPills');
+    container.innerHTML = '';
+    depts.forEach(dept => {
+      const pill = document.createElement('button');
+      pill.className = 'pill' + (dept === activeFilter ? ' active' : '');
+      pill.dataset.dept = dept;
+      pill.textContent = dept;
+      pill.style.background = dept === 'All' ? '#1B3A6B' : deptColor(dept);
+      pill.onclick = () => { activeFilter = dept; buildFilterPills(); applyFilter(); };
+      container.appendChild(pill);
+    });
+  }
+
+  function buildLegend() {
+    const present = Object.keys(DEPT_COLORS).filter(d =>
+      allEvents.some(e => normalizeDept(e.department) === d)
+    );
+    const el = document.getElementById('legend');
+    if (present.length === 0) { el.innerHTML = ''; return; }
+    el.innerHTML = '<span class="legend-label">Legend:</span>' +
+      present.map(d => `<span class="legend-item"><span class="legend-dot" style="background:${deptColor(d)}"></span>${d}</span>`).join('');
+  }
+
+  function applyFilter() {
+    filteredEvents = activeFilter === 'All'
+      ? allEvents
+      : allEvents.filter(e => normalizeDept(e.department) === activeFilter);
+    render();
+  }
+
+  function render() {
+    if (currentView === 'grid') renderGrid();
+    else renderAgenda();
+  }
+
+  // ── GRID ──
+  function renderGrid() {
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    document.getElementById('monthLabel').textContent = `${monthNames[month]} ${year}`;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const prevDays = new Date(year, month, 0).getDate();
+    const today = new Date(); today.setHours(0,0,0,0);
+
+    const cells = document.getElementById('gridCells');
+    cells.innerHTML = '';
+
+    const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+
+    for (let i = 0; i < totalCells; i++) {
+      let d, isOther = false;
+      if (i < firstDay) { d = prevDays - firstDay + i + 1; isOther = true; }
+      else if (i >= firstDay + daysInMonth) { d = i - firstDay - daysInMonth + 1; isOther = true; }
+      else { d = i - firstDay + 1; }
+
+      const cellDate = isOther
+        ? (i < firstDay ? new Date(year, month - 1, d) : new Date(year, month + 1, d))
+        : new Date(year, month, d);
+
+      const isToday = cellDate.getTime() === today.getTime();
+      const dateStr = toDateStr(cellDate);
+
+      const eventsOnDay = filteredEvents.filter(e => e.start <= dateStr && e.end >= dateStr);
+
+      const cell = document.createElement('div');
+      cell.className = 'day-cell' + (isOther ? ' other-month' : '') + (isToday ? ' today' : '');
+
+      const numEl = document.createElement('div');
+      numEl.className = 'day-num';
+      if (isToday) {
+        const inner = document.createElement('div');
+        inner.style.cssText = 'background:var(--accent);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:14px;';
+        inner.textContent = d;
+        numEl.appendChild(inner);
+      } else {
+        numEl.textContent = d;
+      }
+      cell.appendChild(numEl);
+
+      const maxShow = 3;
+      eventsOnDay.slice(0, maxShow).forEach(ev => {
+        const chip = document.createElement('span');
+        chip.className = 'event-chip';
+        chip.style.background = deptColor(ev.department);
+        chip.textContent = ev.campaign;
+        chip.onclick = () => openModal(ev);
+        cell.appendChild(chip);
+      });
+
+      if (eventsOnDay.length > maxShow) {
+        const more = document.createElement('div');
+        more.className = 'more-events';
+        more.textContent = `+${eventsOnDay.length - maxShow} more`;
+        more.onclick = () => { setView('agenda'); goToDate(cellDate); };
+        cell.appendChild(more);
+      }
+
+      cells.appendChild(cell);
+    }
+  }
+
+  // ── AGENDA ──
+  function renderAgenda() {
+    const container = document.getElementById('agendaView');
+    const sorted = [...filteredEvents].sort((a, b) => a.start.localeCompare(b.start));
+
+    if (sorted.length === 0) {
+      container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">&#128197;</div><div class="empty-state-title">No campaigns found</div><p>Try adjusting your department filter or submit a new marketing request.</p></div>`;
+      return;
+    }
+
+    const groups = {};
+    sorted.forEach(ev => {
+      const d = new Date(ev.start + 'T00:00:00');
+      const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(ev);
+    });
+
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    container.innerHTML = '';
+
+    Object.keys(groups).sort().forEach(key => {
+      const [y, m] = key.split('-');
+      const heading = document.createElement('div');
+      heading.className = 'agenda-month-group';
+
+      const h = document.createElement('div');
+      h.className = 'agenda-month-heading';
+      h.textContent = `${monthNames[parseInt(m) - 1]} ${y}`;
+      heading.appendChild(h);
+
+      groups[key].forEach(ev => {
+        const startD = new Date(ev.start + 'T00:00:00');
+        const endD = new Date(ev.end + 'T00:00:00');
+        const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+        const item = document.createElement('div');
+        item.className = 'agenda-item';
+        item.onclick = () => openModal(ev);
+
+        const stripe = document.createElement('div');
+        stripe.className = 'agenda-stripe';
+        stripe.style.background = deptColor(ev.department);
+
+        const dateDiv = document.createElement('div');
+        dateDiv.className = 'agenda-date';
+        dateDiv.innerHTML = `<div class="agenda-date-day">${startD.getDate()}</div><div class="agenda-date-label">${dayNames[startD.getDay()]}</div>`;
+
+        const content = document.createElement('div');
+        content.className = 'agenda-content';
+
+        const sameDay = ev.start === ev.end;
+        const endLabel = sameDay ? 'Single day' : `Ends ${endD.toLocaleDateString('en-US', {month:'short', day:'numeric'})}`;
+
+        content.innerHTML = `<div class="agenda-campaign">${ev.campaign}</div><div class="agenda-meta">Requested by ${ev.requester} &nbsp;&middot;&nbsp; ${endLabel}${ev.media ? ' &nbsp;&middot;&nbsp; ' + ev.media : ''}</div>`;
+
+        const badge = document.createElement('div');
+        badge.className = 'agenda-badge';
+        badge.innerHTML = `<span class="dept-badge" style="background:${deptColor(ev.department)}">${ev.department}</span>`;
+
+        item.appendChild(stripe);
+        item.appendChild(dateDiv);
+        item.appendChild(content);
+        item.appendChild(badge);
+        heading.appendChild(item);
+      });
+
+      container.appendChild(heading);
+    });
+  }
+
+  // ── MODAL ──
+  function openModal(ev) {
+    const startD = new Date(ev.start + 'T00:00:00');
+    const endD = new Date(ev.end + 'T00:00:00');
+    const fmt = d => d.toLocaleDateString('en-US', {weekday:'short', month:'long', day:'numeric', year:'numeric'});
+    const sameDay = ev.start === ev.end;
+
+    document.getElementById('modalDept').textContent = ev.department;
+    document.getElementById('modalDept').style.color = deptColor(ev.department);
+    document.getElementById('modalCampaign').textContent = ev.campaign;
+
+    document.getElementById('modalBody').innerHTML = `
+      <div class="detail-row">
+        <div class="detail-icon">&#128197;</div>
+        <div>
+          <div class="detail-label">Campaign Dates</div>
+          <div class="detail-value">${fmt(startD)}${sameDay ? '' : ' &ndash; ' + fmt(endD)}</div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon">&#128100;</div>
+        <div>
+          <div class="detail-label">Requested By</div>
+          <div class="detail-value">${ev.requester}</div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon">&#127970;</div>
+        <div>
+          <div class="detail-label">Department</div>
+          <div class="detail-value">${ev.department}</div>
+        </div>
+      </div>
+      ${ev.media ? `<div class="detail-row">
+        <div class="detail-icon">&#127909;</div>
+        <div>
+          <div class="detail-label">Media / Assets</div>
+          <div class="detail-value">${ev.media}</div>
+        </div>
+      </div>` : ''}
+      ${ev.notes ? `<div class="detail-row">
+        <div class="detail-icon">&#128203;</div>
+        <div>
+          <div class="detail-label">Notes</div>
+          <div class="detail-value">${ev.notes}</div>
+        </div>
+      </div>` : ''}
+    `;
+
+    document.getElementById('modalFooter').textContent = `Campaign ID #${ev.id}`;
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+  }
+
+  function closeModalDirect() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+
+  // ── VIEW / NAV ──
+  function setView(v) {
+    currentView = v;
+    document.getElementById('calendarGrid').classList.toggle('visible', v === 'grid');
+    document.getElementById('agendaView').classList.toggle('visible', v === 'agenda');
+    document.getElementById('btnGrid').classList.toggle('active', v === 'grid');
+    document.getElementById('btnAgenda').classList.toggle('active', v === 'agenda');
+    render();
+  }
+
+  function changeMonth(dir) {
+    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + dir, 1);
+    render();
+  }
+
+  function goToToday() {
+    currentDate = new Date();
+    render();
+  }
+
+  function goToDate(d) {
+    currentDate = new Date(d.getFullYear(), d.getMonth(), 1);
+  }
+
+  function toDateStr(d) {
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+
+  // Keyboard close
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+  // Init
+  loadData();
+</script>
+</body>
+</html>
